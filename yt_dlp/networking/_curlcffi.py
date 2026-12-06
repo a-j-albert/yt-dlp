@@ -229,7 +229,7 @@ class CurlCFFIRH(ImpersonateRequestHandler, InstanceStoreMixin):
     }
 
     def _create_instance(self, cookiejar=None):
-        return curl_cffi.requests.Session(cookies=cookiejar)
+        return curl_cffi.requests.Session(cookies=cookiejar, debug=True)
 
     def _check_extensions(self, extensions):
         super()._check_extensions(extensions)
@@ -255,6 +255,7 @@ class CurlCFFIRH(ImpersonateRequestHandler, InstanceStoreMixin):
         session: curl_cffi.requests.Session = self._get_instance(
             cookiejar=self._get_cookiejar(request) if 'cookie' not in request.headers else None)
 
+        self.verbose = True
         if self.verbose:
             session.curl.setopt(CurlOpt.VERBOSE, 1)
 
